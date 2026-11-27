@@ -14,9 +14,10 @@ export function stageShot(name, env) {
     place(469, 0.3, 5.0, 15);
     run.override = { speed: 15, yaw: 0.45 }; brain.state = 'windup'; brain.speed = 8; brain.x = 2.5;
     run.addHazard({ kind: 'danfo', x: -4.4, d: 469 - 9 });
-    run.addHazard({ kind: 'okada', x: -2.7, d: 469 - 3 });
-    // knife scaled to a believable size, handle toward the left of the frame so grip, bolster and blade all show
-    const kn = run.addHazard({ kind: 'knife', dir: 1, x: -4.0, d: 469 - 2 }); kn.group.scale.setScalar(0.72); kn.hover = 4.5; kn.setState('tell', 0.45);
+    // okada in open mid-ground on the right side of the street, clear of turkey, knife and farmer
+    run.addHazard({ kind: 'okada', x: -3.3, d: 469 + 0.4 });
+    // knife between camera and turkey, high in frame and nearer than the bird: handle, bolster, blade and tip all unobstructed
+    const kn = run.addHazard({ kind: 'knife', dir: 1, x: -2.6, d: 469 + 2.5 }); kn.group.scale.setScalar(0.5); kn.hover = 5.2; kn.setState('tell', 0.45);
     const ov = run.addHazard({ kind: 'oven', side: -1, x: -4.8, d: 469 - 26, decor: true, face: true }); ov.setState('tell', 0.9);
     for (let i = 0; i < 3; i++) run.addHazard({ kind: 'cob', x: 2.0, d: 469 + 2 + i * 2.0 });
     setHud(4690, 469, 3, 1, 5.0, 0.78); state.dispScore = 4690;
