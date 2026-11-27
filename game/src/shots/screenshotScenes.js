@@ -13,9 +13,11 @@ export function stageShot(name, env) {
   if (name === '1-chase') {
     place(469, 0.3, 5.0, 15);
     run.override = { speed: 15, yaw: 0.45 }; brain.state = 'windup'; brain.speed = 8; brain.x = 2.5;
-    run.addHazard({ kind: 'danfo', x: -1.0, d: 469 - 18 });
-    const kn = run.addHazard({ kind: 'knife', dir: 1, x: -5.0, d: 469 + 0.8 }); kn.hover = 2.6; kn.setState('tell', 0.45);
-    const ov = run.addHazard({ kind: 'oven', side: -1, x: -4.8, d: 469 - 7, decor: true, face: true }); ov.setState('tell', 0.9);
+    run.addHazard({ kind: 'danfo', x: -4.4, d: 469 - 9 });
+    run.addHazard({ kind: 'okada', x: -2.7, d: 469 - 3 });
+    // knife scaled to a believable size, handle toward the left of the frame so grip, bolster and blade all show
+    const kn = run.addHazard({ kind: 'knife', dir: 1, x: -4.0, d: 469 - 2 }); kn.group.scale.setScalar(0.72); kn.hover = 4.5; kn.setState('tell', 0.45);
+    const ov = run.addHazard({ kind: 'oven', side: -1, x: -4.8, d: 469 - 26, decor: true, face: true }); ov.setState('tell', 0.9);
     for (let i = 0; i < 3; i++) run.addHazard({ kind: 'cob', x: 2.0, d: 469 + 2 + i * 2.0 });
     setHud(4690, 469, 3, 1, 5.0, 0.78); state.dispScore = 4690;
     env.cam = () => chase.cinematic([tk.x + 2.4, 3.0, -tk.d - 7.0], [tk.x - 1.8, 1.9, -tk.d + 1.6], 48);
@@ -29,7 +31,7 @@ export function stageShot(name, env) {
     place(905, -0.5, 4.8, 15); run.override = { speed: 15, yaw: 0.4 };
     brain.state = 'lunge'; brain.speed = 30; brain.d = 900.0; brain.x = 2.4; brain.state = 'windup'; brain.speed = 10;
     const ov = run.hazardsAll().find((o) => o.kind === 'oven' && o.d > 905 && o.side < 0); ov.setState('fire', 0.55); ov.d = 905 - 5; ov.group.position.z = -ov.d;
-    const kn = run.addHazard({ kind: 'knife', dir: 1, x: -6.4, d: 905 - 1.5 }); kn.hover = 2.6; kn.setState('tell', 0.45);
+    const kn = run.addHazard({ kind: 'knife', dir: 1, x: -4.3, d: 905 - 2 }); kn.group.scale.setScalar(0.72); kn.hover = 3.6; kn.setState('tell', 0.45);
     run.addHazard({ kind: 'pot', x: 3.2, d: 905 + 5 });
     setHud(9770, 905, 2, 2, 4.8, 0.5); state.dispScore = 9770; hud.toast('SPOTTED!', '#ff4a2a', true);
     env.cam = () => chase.cinematic([tk.x + 2.4, 3.0, -tk.d - 7.0], [tk.x - 1.8, 1.9, -tk.d + 1.6], 50);

@@ -8,15 +8,16 @@ const LEN = 5.2, HOVER = 4.2;
 export function createKnife(dir, x, d) {
   const g = new THREE.Group(), k = new THREE.Group();
   g.add(k); g.rotation.y = dir > 0 ? 0 : Math.PI;
-  const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(4.1, 0); s.quadraticCurveTo(5.1, 0.15, LEN, 1.1); s.lineTo(0, 1.5); s.lineTo(0, 0);
+  const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(3.8, 0); s.quadraticCurveTo(5.0, 0.1, LEN, 0.95); s.lineTo(3.4, 1.18); s.lineTo(0, 1.3); s.lineTo(0, 0); // slimmer, tapered, clear point
   const geo = new THREE.ExtrudeGeometry(s, { depth: 0.14, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 1 }); geo.translate(0, 0, -0.07);
-  const steel = new THREE.MeshPhongMaterial({ map: chromeTex(), color: 0xffffff, specular: 0xffffff, shininess: 140, emissive: 0x2a3640 });
+  const steel = new THREE.MeshPhongMaterial({ map: chromeTex(), color: 0xf4f8fb, specular: 0xffffff, shininess: 140, emissive: 0x33414c });
   const blade = new THREE.Mesh(geo, steel); k.add(blade);
   const out = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x1b0f08, side: THREE.BackSide })); out.scale.set(1.02, 1.1, 2.6); out.position.set(-0.05, -0.05, 0); out.userData.isOutline = true; k.add(out);
   k.add(at(box(4.4, 0.12, 0.22, 0xffffff), 2.1, 0.14, 0)); // bright bevel
-  k.add(at(box(0.3, 1.6, 0.34, 0x888f95, 0.02), -0.1, 0.72, 0)); // bolster
-  k.add(at(box(2.3, 0.7, 0.38, 0x3a1e10, 0.05), -1.4, 0.8, 0)); // handle
-  for (const rx of [-0.7, -1.4, -2.1]) k.add(at(sph(0.07, 0xf2b84b), rx, 0.8, 0.2));
+  k.add(at(box(0.4, 1.7, 0.42, 0xb8c0c6, 0.02), -0.15, 0.7, 0)); // bolster
+  k.add(at(box(2.5, 0.95, 0.5, 0xc2762c, 0.05), -1.6, 0.85, 0)); // wooden handle, warm honey wood
+  k.add(at(box(0.18, 1.05, 0.54, 0x2a160a, 0.03), -2.9, 0.85, 0)); // end cap
+  for (const rx of [-0.8, -1.6, -2.4]) k.add(at(sph(0.11, 0xf2b84b), rx, 0.85, 0.28));
   const glint = new THREE.Sprite(new THREE.SpriteMaterial({ map: glintTex(), color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); glint.scale.set(1.6, 1.6, 1); glint.position.set(4.7, 0.9, 0.2); k.add(glint);
   const band = new THREE.Mesh(new THREE.PlaneGeometry(LEN, 2.4), glowMat(0xff2a1a, 0.5)); band.rotation.x = -Math.PI / 2; band.position.set(LEN / 2, 0.05, 0); g.add(band);
   shadows(k);

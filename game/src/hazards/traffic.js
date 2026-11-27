@@ -31,10 +31,11 @@ export function okada(x, d) {
   for (const z of [-0.8, 0.8]) { const w = cyl(0.45, 0.45, 0.2, 0x111111, 0.03, 14); w.rotation.z = Math.PI / 2; w.position.set(0, 0.45, z); g.add(w); }
   g.add(at(box(0.4, 0.5, 1.7, 0xc8102e, 0.04), 0, 0.95, 0));
   g.add(at(box(0.5, 0.15, 0.8, 0x222222, 0.03), 0, 1.3, 0.3));
+  g.add(at(sph(0.2, 0xfff2b0, 0.02), 0, 1.35, -0.95)); // headlamp
   g.add(at(box(1.1, 0.08, 0.1, 0x222222), 0, 1.6, -0.75));
   g.add(at(sph(0.42, 0x1b8a4a, 0.04, 1, 1.4, 0.8), 0, 1.9, 0.25)); // rider shirt
   g.add(at(sph(0.28, 0x6b3d24, 0.03), 0, 2.55, 0.15));
-  g.add(at(sph(0.32, 0xf2b84b, 0.03, 1, 0.7, 1), 0, 2.72, 0.15)); // helmet
+  g.add(at(sph(0.34, 0xf2b84b, 0.03, 1, 0.7, 1), 0, 2.74, 0.15)); // helmet, okada-yellow
   g.add(at(sph(0.38, 0xa88a52, 0.04, 1, 1.1, 1), 0, 1.7, 0.95)); // sack of yams
   shadows(g);
   const base = x;
