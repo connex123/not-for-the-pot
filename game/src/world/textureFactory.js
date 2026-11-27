@@ -74,7 +74,7 @@ export const ankara = (i) => memo('ank' + i, () => {
   return tex(c);
 });
 
-const SHOPS = [['ALHAJI & SONS', '#e9c46a', '#14122b'], ['JOY FABRICS', '#2a9d8f', '#fff2d0'], ['MAMA NKECHI BUKKA', '#e76f51', '#fff2d0'], ["GOD'S GRACE PHARMACY", '#f4f0d8', '#10894a'], ['FRESH YAM & PEPPER', '#f4a261', '#14122b'], ['OBI TAILORING', '#9bc1bc', '#c8102e']];
+const SHOPS = [['ALHAJI & SONS', '#e9c46a', '#14122b'], ['JOY FABRICS', '#2a9d8f', '#fff2d0'], ['MAMA NKECHI BUKKA', '#e76f51', '#fff2d0'], ["GOD'S GRACE PHARMACY", '#f4f0d8', '#10894a'], ['FRESH YAM & PEPPER', '#f4a261', '#14122b'], ['OBI TAILORING', '#9bc1bc', '#c8102e'], ['ADEOLA PROVISIONS', '#f2d16b', '#7a1c1c'], ['IYA BOLA FOODS', '#e9967a', '#1b2a8f'], ['TOLU PHONE WORLD', '#7fc8d8', '#14122b'], ['EKO FRESH FISH', '#bfe3b4', '#0b4a7a'], ['AGBADA & LACE', '#d8b4e2', '#3a1a5a'], ['OJA OBA STORES', '#f4e285', '#8a1c2b']];
 export const shopfront = (i) => memo('shop' + i, () => {
   const [name, wall, ink] = SHOPS[i % SHOPS.length];
   const [c, g] = cv(512, 384);
@@ -192,3 +192,9 @@ export const chromeTex = () => memo('chrome', () => {
   g.fillStyle = gr; g.fillRect(0, 0, 256, 64);
   return tex(c, 1, 1, false);
 });
+
+// Painted stall boards and hanging blade signs: invented Mile 12 trader names.
+const BOARDS = [['MAMA TUNDE', 'PEPPER & TOMATO', '#c8102e', '#fff2d0'], ['IYA SIKIRU', 'FRESH YAM', '#1b2a8f', '#f4b41a'], ['BOLA GELE', 'HEAD-TIES', '#10894a', '#fff2d0'], ['OJO & SONS', 'GARRI · BEANS', '#f4b41a', '#14122b'], ['PAPA JIDE', 'ORANGES', '#e36414', '#fff2d0'], ['MAMA CHIOMA', 'PLANTAIN', '#7b2d8b', '#f6d23a'], ['EKO CRATES', 'WHOLESALE', '#14122b', '#f4b41a'], ['AUNTY FOLA', 'ANKARA', '#e9496b', '#fff2d0'], ['KOLA KING', 'ZOBO · KUNU', '#0f7a7a', '#fff2d0'], ['BABA SEUN', 'SMOKED FISH', '#8a4a22', '#f6e3b4']];
+export const boardSign = (i) => memo('board' + (i % BOARDS.length), () => { const b = BOARDS[i % BOARDS.length]; return signTexture([b[0], b[1]], b[2], b[3], 512, 160, 62); });
+const BLADES = [['PHONES', 'REPAIR'], ['BUKKA', 'OPEN'], ['TAILOR', 'FAST'], ['CHEMIST', '24 HRS'], ['LACE', 'ASO-EBI'], ['POS', 'CASH OUT'], ['BARBER', 'SALON'], ['PEPPER', 'FRESH']];
+export const bladeSign = (i) => memo('blade' + (i % BLADES.length), () => signTexture(BLADES[i % BLADES.length], ['#c8102e', '#1b2a8f', '#10894a', '#14122b'][i % 4], '#fff2d0', 320, 256, 70));

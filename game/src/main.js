@@ -32,7 +32,7 @@ function boot() {
   const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.3, 700);
   const sky = createSkyAndHaze(scene, renderer);
   buildFarmyard(scene);
-  const market = buildMarket(scene), kitchen = buildKitchen(scene);
+  const market = buildMarket(scene, P.seed || 1), kitchen = buildKitchen(scene);
   const turkey = createTurkey(), farmer = createFarmer(), brain = createBrain();
   scene.add(turkey.group, farmer.group);
   const hud = createHud(), chase = createChaseCamera(camera);
@@ -64,7 +64,7 @@ function boot() {
   endScreen = createEndScreen({ onRestart: startRun, onTitle: toTitle });
   let snap = true;
 
-  const env = { run, camera, hud, titleScreen, endScreen, chase, sky };
+  const env = { run, camera, hud, titleScreen, endScreen, chase, sky, scene };
   let ready = 0;
   if (SHOT) {
     Math.random = (() => { let a = 12345 + P.seed; return () => (a = (a * 1664525 + 1013904223) % 4294967296) / 4294967296; })();

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { box, sph, cyl, lam, at, shadows } from '../core/toonKit.js';
 import { danfoSide, danfoFront } from '../world/textureFactory.js';
 import { sfx } from '../audio/soundEngine.js';
+import { createParts, partsToGroup, matAt, person, okadaParts, SKIN } from '../world/crowd.js';
 
 export function danfo(x, d) {
   const g = new THREE.Group();
@@ -14,6 +15,11 @@ export function danfo(x, d) {
   g.add(at(box(2.2, 0.8, 1.4, 0xb4471f, 0.03), 0, 3.5, -1.5)); // luggage
   g.add(at(box(3.2, 0.3, 0.3, 0x333333), 0, 0.75, 3.7));
   for (const sx of [-1, 1]) for (const z of [-2.3, 2.3]) { const w = cyl(0.62, 0.62, 0.4, 0x111111, 0.03, 16); w.rotation.z = Math.PI / 2; w.position.set(sx * 1.45, 0.62, z); g.add(w); }
+  { // conductor hanging off the back step: yellow shirt, one hand on the rack, one pointing at the road
+    const P = createParts();
+    person(P, matAt(0.85, 0.82, -3.95, Math.PI, 1.1), { kind: 'conductor', skin: SKIN[2], pal: [0xf6c400, 0xf6c400, 0xf6c400] });
+    g.add(partsToGroup(P));
+  }
   shadows(g);
   const h = {
     kind: 'danfo', x, d, group: g, active: false, speed: 16, honked: false, warn: 'dodge',
@@ -28,16 +34,9 @@ export function danfo(x, d) {
 
 export function okada(x, d) {
   const g = new THREE.Group();
-  for (const z of [-0.8, 0.8]) { const w = cyl(0.45, 0.45, 0.2, 0x111111, 0.03, 14); w.rotation.z = Math.PI / 2; w.position.set(0, 0.45, z); g.add(w); }
-  g.add(at(box(0.4, 0.5, 1.7, 0xc8102e, 0.04), 0, 0.95, 0));
-  g.add(at(box(0.5, 0.15, 0.8, 0x222222, 0.03), 0, 1.3, 0.3));
-  g.add(at(sph(0.2, 0xfff2b0, 0.02), 0, 1.35, -0.95)); // headlamp
-  g.add(at(box(1.1, 0.08, 0.1, 0x222222), 0, 1.6, -0.75));
-  g.add(at(sph(0.42, 0x1b8a4a, 0.04, 1, 1.4, 0.8), 0, 1.9, 0.25)); // rider shirt
-  g.add(at(sph(0.28, 0x6b3d24, 0.03), 0, 2.55, 0.15));
-  g.add(at(sph(0.34, 0xf2b84b, 0.03, 1, 0.7, 1), 0, 2.74, 0.15)); // helmet, okada-yellow
-  g.add(at(sph(0.38, 0xa88a52, 0.04, 1, 1.1, 1), 0, 1.7, 0.95)); // sack of yams
-  shadows(g);
+  const P = createParts();
+  okadaParts(P, matAt(0, 0, 0, 0, 1.3), {});
+  g.add(partsToGroup(P));
   const base = x;
   const h = {
     kind: 'okada', x, d, group: g, active: false, speed: 21, honked: false, warn: 'dodge',
