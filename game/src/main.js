@@ -20,6 +20,7 @@ import { createTitleScreen } from './ui/titleScreen.js';
 import { createEndScreen } from './ui/endScreen.js';
 import { initAudio, sfx, setAmbience, wobbleAmbience } from './audio/soundEngine.js';
 import { stageShot } from './shots/screenshotScenes.js';
+import { runDebug } from './shots/debugSim.js';
 
 const P = params();
 const SHOT = !!P.shot;
@@ -73,6 +74,7 @@ function boot() {
     Math.random = (() => { let a = 12345 + P.seed; return () => (a = (a * 1664525 + 1013904223) % 4294967296) / 4294967296; })();
     stageShot(P.shot, env);
   } else toTitle();
+  if (P.debug === 'sim' && !SHOT) setTimeout(() => runDebug({ run, state, hud, startRun, P, query: location.search }), 0); // QA bot, only with ?debug=sim (after input is wired)
 
   addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
   initInput(canvas); window.addEventListener('pointerdown', initAudio, { once: true });

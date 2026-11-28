@@ -35,7 +35,7 @@ export function createOven(side, x, d, { decor = false, face = false } = {}) {
   g.traverse((o) => { if (o.isMesh && o.material.blending === THREE.AdditiveBlending) o.castShadow = false; });
 
   const h = {
-    kind: 'oven', x, d, group: g, side, state: 'idle', st: 0, len: 0, done: false, warn: 'fire',
+    kind: 'oven', x, d, group: g, side, decor, state: 'idle', st: 0, len: 0, done: false, warn: 'fire',
     setState(s, t = 0) { h.state = s; h.st = t; },
     boxes() {
       if (h.state !== 'fire' || h.len < 0.6) return [];

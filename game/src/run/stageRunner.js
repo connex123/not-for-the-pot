@@ -164,17 +164,18 @@ export function createRun({ scene, turkey, farmer, brain, hud, worldOvens, hooks
   run.syncVisuals = (dt) => {
     const t = run.t, m = state.mode;
     if (m === 'caught' || m === 'escaped' || m === 'play') state.score = (state.dispScore || 0) + (m === 'escaped' ? 2000 + state.lives * 500 : 0);
-    const pose = Object.assign({ speed: tk.speed, air: tk.air, crouch: tk.crouch || tk.hiding, t, flash: tk.invuln > 0, victory: m === 'escaped' && tk.speed === 0, caught: m === 'caught' }, run.override || {});
+    const pose = Object.assign({ speed: tk.speed, air: tk.air, crouch: tk.crouch || tk.hiding, t, flash: tk.invuln > 0, victory: m === 'escaped' && tk.speed === 0, caught: m === 'caught', sacked: m === 'caught' }, run.override || {});
+    turkey.group.scale.setScalar(m === 'caught' ? 0.95 : 1.15); farmer.group.scale.setScalar(run.farmerScale || 0.9);
     turkey.group.position.set(tk.x, tk.y, -tk.d);
     turkey.update(dt, { ...pose, yaw: -tk.vx * 0.05 + (pose.yaw || 0) });
     farmer.group.position.set(brain.x, 0, -brain.d);
     const fpose = { speed: brain.speed, state: brain.state, t, cheer: false };
-    if (m === 'caught') { farmer.group.position.set(brain.x, 0, -tk.d - 0.6); fpose.state = 'grab'; }
+    if (m === 'caught') { farmer.group.position.set(brain.x, 0, -tk.d - 0.6); fpose.state = 'grab'; fpose.ladle = true; fpose.grin = true; }
     farmer.update(dt, { ...fpose, ...(run.farmerOverride || {}) });
     tableau.show(m === 'caught');
-    if (m === 'caught') { // Iye in the sack, dangling over the steaming pot
-      const px = farmer.group.position.x - 2.1, pz = farmer.group.position.z - 0.5, sy = 2.7 + Math.sin(t * 7) * 0.08;
-      turkey.group.position.set(px, sy, pz); tableau.place(px, pz, sy, t);
+    if (m === 'caught') { // Iye stuffed in the burlap sack (head out of the mouth), held over the steaming pot
+      const px = farmer.group.position.x - 2.7, pz = farmer.group.position.z - 0.3, sy = 1.9 + Math.sin(t * 7) * 0.08;
+      turkey.group.position.set(px, sy + 0.9, pz - 0.1); tableau.place(px, pz, sy, t);
     }
     if (m === 'escaped' || m === 'caught') for (const h of run.hazards) if (h.spin) h.spin.rotation.y += 0;
     fx.update(dt);

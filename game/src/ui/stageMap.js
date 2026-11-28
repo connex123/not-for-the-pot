@@ -15,15 +15,15 @@ export function createStageMap({ onPick }) {
   function render() {
     const nodes = NODES.map(([x, y], i) => {
       const open = i < state.unlocked, sel = i === state.selectedStage, medal = state.medals[i] || 0, best = state.stageBest[i] || 0;
-      const feathers = [1, 2, 3].map((k, j) => feather(k <= medal ? MEDAL_COLORS[medal] : '#4a3a2a', 20).replace('<svg ', `<svg x="${x - 33 + j * 22}" y="${y + 56}" `)).join('');
+      const feathers = [1, 2, 3].map((k, j) => feather(k <= medal ? MEDAL_COLORS[medal] : '#4a3a2a', 20).replace('<svg ', `<svg x="${x - 33 + j * 22}" y="${y + 66}" `)).join('');
       return `<g class="node ${open ? 'open' : 'locked'} ${sel ? 'sel' : ''}" data-i="${i}">
         ${sel ? `<circle cx="${x}" cy="${y}" r="42" class="selring"/>` : ''}
         <circle cx="${x}" cy="${y}" r="34" fill="${open ? COLORS[i] : '#7a7066'}" stroke="#2a1206" stroke-width="5"/>
         ${open ? stageIcon(i, 44).replace('<svg ', `<svg x="${x - 22}" y="${y - 22}" `) : lock(32).replace('<svg ', `<svg x="${x - 16}" y="${y - 16}" `)}
         <circle cx="${x - 30}" cy="${y - 28}" r="14" fill="#fff2d0" stroke="#2a1206" stroke-width="3"/><text x="${x - 30}" y="${y - 21}" class="num" text-anchor="middle">${i + 1}</text>
-        <text x="${x}" y="${y + 52}" class="nm" text-anchor="middle" ${open ? '' : 'opacity=".6"'}>${STAGES[i].short}</text>
+        <text x="${x}" y="${y + 62}" class="nm" text-anchor="middle" ${open ? '' : 'opacity=".6"'}>${STAGES[i].short}</text>
         ${open ? feathers : ''}
-        <text x="${x}" y="${y + 92}" class="bs" text-anchor="middle">${open ? (best ? 'BEST ' + best : 'NOT YET RUN') : 'LOCKED'}</text>
+        <text x="${x}" y="${y + 105}" class="bs" text-anchor="middle">${open ? (best ? 'BEST ' + best : 'NOT YET RUN') : 'LOCKED'}</text>
       </g>`;
     }).join('');
     host.innerHTML = `<svg viewBox="0 0 620 420" width="100%" height="100%" class="lagosmap">

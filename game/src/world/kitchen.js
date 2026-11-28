@@ -4,7 +4,8 @@ import { box, sph, cyl, lam, at, shadows, glowMat } from '../core/toonKit.js';
 import { kitchenTiles, kitchenWall, tiled, laterite, signTexture, glowTex, ankara } from './textureFactory.js';
 import { createOven } from '../hazards/oven.js';
 import { palm } from './farmyard.js';
-import { FINISH, COURTYARD_END } from '../core/config.js';
+import { addKitchenDecor } from './kitchenDecor.js';
+import { FINISH, COURTYARD_END, BOSS_START } from '../core/config.js';
 import { mulberry32 } from '../core/rng.js';
 
 export function buildKitchen(scene) {
@@ -29,19 +30,20 @@ export function buildKitchen(scene) {
       const c = new THREE.Mesh(new THREE.PlaneGeometry(3, 2.6), new THREE.MeshLambertMaterial({ map: ankara(Math.floor(r() * 12)), side: THREE.DoubleSide })); c.position.set(s * 8.1, 7, -d); c.rotation.y = -s * Math.PI / 2; g.add(c);
     }
   }
+  addKitchenDecor(g, z0, z1);
   // ceiling beams and swinging bulbs
   for (let d = z0; d < z1; d += 14) { g.add(at(box(16.6, 0.5, 0.5, 0x5a3a1a), 0, 10.4, -d)); const bulb = sph(0.3, 0xfff0b0); bulb.position.set(0, 9.2, -d); g.add(bulb); g.add(at(cyl(0.02, 0.02, 1.2, 0x222222, 0, 4), 0, 9.9, -d)); }
   // big chopping block (decor) right at the kitchen entrance
   const ovens = [];
-  for (let d = z0 + 38, k = 0; d < z1 - 22; d += 41, k++) { const s = k % 2 ? 1 : -1; const o = createOven(s, s * 6.9, d); o.group.position.set(o.x, 0, -d); g.add(o.group); ovens.push(o); }
+  for (let d = z0 + 38, k = 0; d < z1 - 22; d += 41, k++) { const s = k % 2 ? 1 : -1; const o = createOven(s, s * 6.9, d, { decor: d > BOSS_START + 110 }); o.group.position.set(o.x, 0, -d); g.add(o.group); ovens.push(o); } // late-boss wall ovens only glow: the boss's own oven blasts and lunges own those lanes (a wall jet there could not be dodged)
   // back door with golden daylight
   const dz = -z1;
   g.add(at(box(5.5, 11, 1, 0xe0c88a, 0.04), -5.4 - 0.1, 5.5, dz), at(box(5.5, 11, 1, 0xe0c88a, 0.04), 5.5, 5.5, dz));
   g.add(at(box(5.4, 4.2, 1, 0xe0c88a, 0.04), 0, 8.9, dz));
   g.add(at(box(5.4, 0.4, 1.2, 0x5a3414, 0.03), 0, 6.7, dz)); for (const s of [-1, 1]) g.add(at(box(0.4, 7, 1.2, 0x5a3414, 0.03), s * 2.8, 3.5, dz));
-  const light = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 6.6), new THREE.MeshBasicMaterial({ color: 0xfff2b8, fog: false, side: THREE.DoubleSide })); light.position.set(0, 3.4, dz - 0.1); g.add(light);
-  const bloom = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), glowMat(0xfff0b0, 0.7, glowTex())); bloom.material.side = THREE.DoubleSide; bloom.position.set(0, 3.8, dz + 0.5); g.add(bloom);
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.6), new THREE.MeshBasicMaterial({ map: signTexture(['BACK DOOR · FREEDOM'], '#10894a', '#fff2d0', 640, 170, 56) })); sign.position.set(0, 7.9, dz + 0.55); g.add(sign);
+  const light = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 6.6), new THREE.MeshBasicMaterial({ color: 0xffd860, fog: false, side: THREE.DoubleSide })); light.position.set(0, 3.4, dz - 0.1); g.add(light);
+  const bloom = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), glowMat(0xffc850, 0.85, glowTex())); bloom.material.side = THREE.DoubleSide; bloom.position.set(0, 3.8, dz + 0.5); g.add(bloom);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 2.1), new THREE.MeshBasicMaterial({ map: signTexture(['ESCAPE!'], '#10894a', '#fff2d0', 800, 220, 150) })); sign.position.set(0, 8.2, dz + 0.55); g.add(sign);
   // free courtyard
   const yard = new THREE.Mesh(new THREE.PlaneGeometry(90, COURTYARD_END - z1 + 80), new THREE.MeshLambertMaterial({ map: tiled(laterite(), 11, 14) }));
   yard.rotation.x = -Math.PI / 2; yard.position.set(0, 0.015, -(z1 + (COURTYARD_END - z1 + 80) / 2 - 1)); yard.receiveShadow = true; g.add(yard);

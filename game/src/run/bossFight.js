@@ -40,7 +40,7 @@ export function createBossFight({ scene, tk, brain, hooks }) {
     get doneCount() { return s.done; },
     reset() { s.done = 0; s.phase = 0; s.active = false; s.resolved.clear(); s.struck.clear(); s.hitDone.clear(); s.lungeSent.clear(); for (const m of marks) m.g.visible = false; },
     // Staged scene: show the telegraph strip for attack ai (screenshots).
-    preview(ai, strike = false) { s.active = true; s.phase = ATTACKS[ai].kind === 'knife' ? 0 : ATTACKS[ai].kind === 'oven' ? 1 : 2; s.done = ai; for (const m of marks) if (m.ai === ai) { m.g.visible = true; m.hit.visible = strike; } },
+    preview(ai, strike = false, atD = ATTACKS[ai].d) { s.active = true; s.phase = ATTACKS[ai].kind === 'knife' ? 0 : ATTACKS[ai].kind === 'oven' ? 1 : 2; s.done = ai; for (const m of marks) if (m.ai === ai) { m.g.position.z = -atD; m.g.visible = true; m.hit.visible = strike; } },
     update(dt, tm, onHit, onResolve) {
       s.t += dt;
       s.active = tk.d > BOSS_START - 30;

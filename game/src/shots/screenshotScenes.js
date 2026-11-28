@@ -35,7 +35,8 @@ export function stageShot(name, env) {
   state.mode = 'shot'; sampleSave();
   if (name === '1-chase') {
     place(469, 0.3, 5.0, 15);
-    run.override = { speed: 15, yaw: 0.45 }; brain.state = 'windup'; brain.speed = 8; brain.x = 3.9; brain.d = 469 - 6.5;
+    run.override = { speed: 15, yaw: 0.45 }; brain.state = 'windup'; brain.speed = 8; brain.x = 1.7; brain.d = 469 - 5.2;
+    run.farmerScale = 1.1; run.farmerOverride = { yaw: 0.3, noMark: true }; // Baba Tunde big, turned toward Iye, arms reaching
     run.addHazard({ kind: 'danfo', x: -4.4, d: 469 - 9 });
     env.street = streetScene(scene, 430, 459, 26, seed); env.street2 = streetScene(scene, 449, 464, 7, seed, -1.4, 3.2, 5);
     // okada in open mid-ground on the left of the street, clear of turkey, knife and farmer
@@ -44,7 +45,7 @@ export function stageShot(name, env) {
     const kn = run.addHazard({ kind: 'knife', dir: 1, x: -2.6, d: 469 + 2.5 }); kn.group.scale.setScalar(0.5); kn.hover = 5.2; kn.setState('tell', 0.45);
     const ov = run.addHazard({ kind: 'oven', side: -1, x: -4.8, d: 469 - 26, decor: true, face: true }); ov.setState('tell', 0.9);
     const pu = run.addHazard({ kind: 'item', type: 'dash', x: -1.9, d: 469 + 1.4 }); pu.group.scale.setScalar(0.8); // pickup sparkle low on the right, clear of Iye and the knife
-    run.sule.pose(1, 469 + 0.6, 469 + 0.6, 'ready', 3, 1.9); // Sule in the background, net raised, "!" over his head
+    run.sule.pose(1, 469 - 3, 469 - 3, 'ready', 3, 4.6, Math.PI * 0.2); // Sule three-quarter to camera on the right: face, raised net and "!" readable
     hudState({ score: 4690, dist: 469, lives: 3, stage: 1, gap: 5.0, stamina: 0.78, time: 74, chain: 7, mult: 3, comboFill: 0.33, zoboDrunk: 1, items: { dash: 1, disguise: 1, decoy: 2 }, active: { dash: 0, disguise: 0, decoy: 0 }, bossOn: false });
     hud.show(true); hud.stage(1);
     env.cam = () => chase.cinematic([tk.x + 3.2, 3.0, -tk.d - 7.0], [tk.x - 1.0, 1.9, -tk.d + 1.6], 48);
@@ -56,15 +57,17 @@ export function stageShot(name, env) {
     titleScreen.showTitle(true);
     env.cam = () => chase.cinematic([tk.x - 6.65, 1.7, -tk.d - 1.5], [tk.x + 1.7, 3.1, -tk.d + 3.8], 62);
   } else if (name === '3-kitchen-boss') {
-    place(990, -0.8, 12, 15); run.override = { speed: 15, yaw: 0.15 };
-    brain.x = -0.8; brain.state = 'chase'; brain.speed = 15.5; // Baba Tunde right behind the chase camera, out of frame
-    const ov = run.hazardsAll().find((o) => o.kind === 'oven' && o.d > 940 && o.side < 0); ov.setState('fire', 0.55); ov.d = 990 + 6; ov.group.position.z = -ov.d;
-    const kn = run.addHazard({ kind: 'knife', dir: 1, x: 1.8, d: 1002 }); kn.group.scale.setScalar(0.95); kn.hover = 3.2; kn.setState('tell', 0.45);
-    run.addHazard({ kind: 'pot', x: 5.2, d: 990 + 3 });
-    run.boss.preview(3, false); // telegraphed red lane strips ahead: left and right lanes are about to be hit, the middle is safe
-    hudState({ score: 9770, dist: 990, lives: 2, stage: 4, gap: 12, stamina: 0.5, time: 131, chain: 10, mult: 4, comboFill: 0.33, zoboDrunk: 0, items: { dash: 0, disguise: 1, decoy: 1 }, active: { dash: 0, disguise: 0, decoy: 0 }, bossOn: true, bossBar: run.boss.remaining, bossPhase: run.boss.phase });
-    hud.show(true); hud.stage(4); hud.toast('KNIFE SWIPE: LEFT + RIGHT LANES!', '#ff6a4a');
-    env.cam = () => chase.cinematic([tk.x + 0.9, 4.6, -tk.d + 9.5], [tk.x, 0.9, -tk.d - 15], 58);
+    // Iye dodges toward the middle lane; Baba Tunde (the boss) stands ahead in front of the back door, facing her with a raised carving knife
+    const D = 1064;
+    place(D, 0.6, 12, 15); run.override = { speed: 15, yaw: 0.12 };
+    brain.d = D + 17; brain.x = -1.5; brain.state = 'chase'; brain.speed = 0;
+    run.farmerScale = 1.85; run.farmerOverride = { yaw: Math.PI, knife: true };
+    const ov = run.hazardsAll().find((o) => o.kind === 'oven' && o.d > 1000 && o.side < 0); ov.setState('fire', 0.55); ov.d = D + 7; ov.group.position.z = -ov.d;
+    run.addHazard({ kind: 'pot', x: 5.4, d: D + 4 });
+    run.boss.preview(3, false, D + 12); // telegraphed red strips on BOTH warned lanes (left and right); the middle is safe
+    hudState({ score: 9770, dist: D, lives: 2, stage: 4, gap: 12, stamina: 0.5, time: 131, chain: 10, mult: 4, comboFill: 0.33, zoboDrunk: 0, items: { dash: 0, disguise: 1, decoy: 1 }, active: { dash: 0, disguise: 0, decoy: 0 }, bossOn: true, bossBar: run.boss.remaining, bossPhase: run.boss.phase });
+    hud.show(true); hud.stage(4); hud.toast('KNIFE SWIPE: LEFT + RIGHT LANES!', '#ff6a4a', false, true);
+    env.cam = () => chase.cinematic([tk.x + 0.5, 5.2, -tk.d + 9.5], [tk.x - 0.4, 3.9, -tk.d - 25], 58);
   } else if (name === '4-caught') {
     state.mode = 'caught'; place(708, 0, 1, 0); tk.d = 708; brain.d = 707.5; brain.x = 0; brain.state = 'grab'; brain.speed = 0;
     run.override = { speed: 0 };
@@ -72,7 +75,8 @@ export function stageShot(name, env) {
     hudState({ score: 11260, dist: 708, lives: 0, stage: 3, gap: 0, stamina: 0.3, time: 118, runMedals: [3, 2, 2, 0, 0], reached: 3, newBest: false, reason: 'lunge', chain: 0, mult: 1, comboFill: 0 });
     state.bestScore = 14820; hud.stage(3);
     endScreen.show(true, state, false);
-    env.cam = () => chase.cinematic([tk.x + 0.5, 4.6, -tk.d - 12.5], [tk.x - 4.0, 2.0, -tk.d - 1.2], 46);
+    run.farmerScale = 1.2;
+    env.cam = () => chase.cinematic([tk.x - 4.4, 4.0, -tk.d - 12.5], [tk.x - 5.9, 2.9, -tk.d - 1.2], 46); // Baba far left, sack and pot in the left half (the card covers the right)
   }
   env.cam();
   run.fx.burst(tk.x, 2, -tk.d, 0, [0xf2b84b, 0x10894a, 0xc8102e, 0xf3dcae]);

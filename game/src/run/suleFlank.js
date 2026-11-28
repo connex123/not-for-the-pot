@@ -13,12 +13,12 @@ export function createSuleFlank({ scene, tk, hooks }) {
   net.rotation.x = -Math.PI / 2; net.visible = false; scene.add(net);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.09, 6, 24), new THREE.MeshLambertMaterial({ color: 0xe8d8a8 })); net.add(rim);
   const strip = new THREE.Mesh(new THREE.PlaneGeometry(14, 2.4), glowMat(0xff3a2a, 0.45, glowTex())); strip.rotation.x = -Math.PI / 2; strip.visible = false; scene.add(strip);
-  let r = mulberry32(1), state = 'off', timer = 8, side = 1, x = 7, d = 0, lineD = 0, t = 0, nx = 0, nvx = 0, hit = false, runT = 0, alt = 1;
+  let r = mulberry32(1), state = 'off', timer = 8, side = 1, x = 7, d = 0, lineD = 0, t = 0, nx = 0, nvx = 0, hit = false, runT = 0, alt = 1, faceYaw = null;
   const api = {
     group: sule.group, state: () => state, pos: () => ({ x, d }),
-    reset(seed) { r = mulberry32(seed * 31 + 5); state = 'off'; timer = 7 + r() * 5; sule.group.visible = net.visible = strip.visible = false; alt = r() < 0.5 ? 1 : -1; },
+    reset(seed) { faceYaw = null; r =mulberry32(seed * 31 + 5); state = 'off'; timer = 7 + r() * 5; sule.group.visible = net.visible = strip.visible = false; alt = r() < 0.5 ? 1 : -1; },
     // Staged scenes (screenshots) pose him directly.
-    pose(s, sd, ld, st, netX, px = s * 6.8) { side = s; x = px; d = sd; lineD = ld; state = st; t = 0.2; nx = netX; strip.visible = false; net.visible = st === 'throw'; hit = false; sule.group.visible = true; api.draw(0.6); },
+    pose(s, sd, ld, st, netX, px = s * 6.8, yaw = null) { faceYaw = yaw; side = s; x = px; d = sd; lineD = ld; state = st; t = 0.2; nx = netX; strip.visible = false; net.visible = st === 'throw'; hit = false; sule.group.visible = true; api.draw(0.6); },
     update(dt, enabled, tkSpeed) {
       t += dt; runT += dt;
       if (state === 'off') {
@@ -42,7 +42,7 @@ export function createSuleFlank({ scene, tk, hooks }) {
     },
     draw(dt) {
       sule.group.position.set(x, 0, -d);
-      const facing = state === 'run' || state === 'done' ? 0 : side * Math.PI / 2;
+      const facing = faceYaw !== null ? faceYaw : state === 'run' || state === 'done' ? 0 : side * Math.PI / 2;
       sule.group.rotation.y = state === 'done' ? Math.PI : facing;
       sule.update(runT, { run: state === 'run' || state === 'done' ? 1 : 0, raise: state === 'ready' ? 1 : state === 'throw' ? Math.max(0, 1 - t * 4) : 0, alert: state === 'ready' });
       net.position.set(nx, 0.75, -lineD); net.rotation.z += dt * 6; strip.position.set(0, 0.07, -lineD);

@@ -36,5 +36,5 @@ export const COLORS = {
 
 export function params() {
   const q = new URLSearchParams(location.search);
-  return { shot: q.get('shot'), seed: parseInt(q.get('seed') || '0', 10) || 0 };
+  return { shot: q.get('shot'), seed: parseInt(q.get('seed') || '0', 10) || 0, debug: q.get('debug') };
 }

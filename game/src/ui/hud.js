@@ -38,7 +38,8 @@ export function createHud() {
   return {
     show(v) { root.hidden = !v; },
     stage(i) { els.stage.textContent = STAGES[i].name; },
-    toast(text, color = '#ffd23a', big = false) { toastEl.textContent = text; toastEl.style.color = color; toastEl.className = big ? 'big show' : 'show'; toastT = big ? 1.5 : 1.1; toastEl.style.animation = 'none'; void toastEl.offsetWidth; toastEl.style.animation = ''; },
+    // big: huge centre banner; pill: compact label tucked under the boss bar
+    toast(text, color = '#ffd23a', big = false, pill = false) { toastEl.textContent = text; toastEl.style.color = color; toastEl.className = pill ? 'pill2 show' : big ? 'big show' : 'show'; toastT = big ? 1.5 : 1.1; toastEl.style.animation = 'none'; void toastEl.offsetWidth; toastEl.style.animation = ''; },
     flash(kind) { els.flash.className = kind; void els.flash.offsetWidth; els.flash.classList.add('go'); },
     update(dt) {
       if (toastT > 0 && (toastT -= dt) <= 0) toastEl.className = '';
