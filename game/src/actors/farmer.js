@@ -1,7 +1,7 @@
 // Baba Tunde, the poultry trader: red cap, rolled-sleeve shirt, indigo ankara wrapper, a sack and a catching stick.
 import * as THREE from 'three';
 import { box, sph, cyl, lam, at, shadows } from '../core/toonKit.js';
-import { ankara, glowTex } from '../world/textureFactory.js';
+import { ankara, glowTex, bubbleTex, beamTex } from '../world/textureFactory.js';
 
 export function createFarmer() {
   const root = new THREE.Group();
@@ -46,9 +46,17 @@ export function createFarmer() {
     head.add(at(sph(0.1, SKIN, 0.02), s * 0.46, 0, 0));
   }
   const mouth = sph(0.14, 0x2a0a08, 0, 1.4, 0.8, 0.5); mouth.position.set(0, -0.25, -0.43); head.add(mouth);
-  // "!" or "?" marker above the cap
-  const mark = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: 0xffd23a, depthTest: false }));
-  mark.scale.set(0.01, 0.01, 1); mark.position.y = 1.3; head.add(mark);
+  // comic speech bubbles above the cap: "?" while searching, "!" when he has spotted the turkey
+  const mkBubble = (ch, col) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: bubbleTex(ch, col), depthTest: false, transparent: true })); m.scale.set(0.01, 0.01, 1); m.position.y = 1.9; m.renderOrder = 20; head.add(m); return m; };
+  const markQ = mkBubble('?', '#1c7fd6'), markE = mkBubble('!', '#e0201a');
+  // storm lantern hung from the end of the catching stick, and a warm search beam from the cap
+  const lamp = new THREE.Group(); lamp.position.set(0, 1.85, 0); stick.add(lamp);
+  lamp.add(at(box(0.34, 0.46, 0.34, 0x2a1a10, 0.02), 0, -0.3, 0));
+  lamp.add(at(box(0.22, 0.3, 0.22, 0xffe27a), 0, -0.3, 0));
+  const lampGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: 0xffd060, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); lampGlow.scale.set(2.2, 2.2, 1); lampGlow.position.y = -0.3; lamp.add(lampGlow);
+  const bg = new THREE.ConeGeometry(2.6, 8, 20, 1, true); bg.translate(0, -4, 0); bg.rotateX(Math.PI / 2);
+  const beam = new THREE.Mesh(bg, new THREE.MeshBasicMaterial({ map: beamTex(), color: 0xffe9a0, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+  beam.position.set(0, -0.15, -0.5); beam.rotation.x = 0.16; beam.visible = false; head.add(beam);
   shadows(root); root.scale.setScalar(0.9);
 
   const st = { phase: 0 };
@@ -60,18 +68,20 @@ export function createFarmer() {
     let lean = 0.18 * run, y = 0, headYaw = 0;
     legs[0].rotation.x = s * 0.9 * run; legs[1].rotation.x = -s * 0.9 * run;
     arms[0].rotation.x = -s * 0.7 * run - 0.3; arms[1].rotation.x = s * 0.7 * run - 0.5;
-    arms[0].rotation.z = 0.15; arms[1].rotation.z = -0.15;
+    arms[0].rotation.z = 0.15; arms[1].rotation.z = -0.15; legs[0].rotation.z = 0; legs[1].rotation.z = 0;
     if (state === 'windup') { lean = 0.5; legs[0].rotation.x = -0.5; legs[1].rotation.x = 0.4; arms[0].rotation.x = -1.6; arms[1].rotation.x = -1.6; y = -0.25; }
     else if (state === 'lunge') { lean = 1.15; arms[0].rotation.x = -2.5; arms[1].rotation.x = -2.5; legs[0].rotation.x = 0.9; legs[1].rotation.x = -0.9; y = -0.5; }
     else if (state === 'stumble') { lean = 1.45; y = -1.1; arms[0].rotation.x = -2.8; arms[1].rotation.x = -2.8; legs[0].rotation.x = 0.6; legs[1].rotation.x = 0.3; }
     else if (state === 'search' || state === 'wander') { lean = 0.05; arms[0].rotation.x = -1.3; arms[0].rotation.z = 0.4; arms[1].rotation.x = -0.2; headYaw = Math.sin(pose.t * 3) * 1.0; }
+    else if (state === 'corner') { lean = 0.4; arms[0].rotation.x = -0.9; arms[1].rotation.x = -0.9; arms[0].rotation.z = -1.35 - Math.sin(pose.t * 9) * 0.1; arms[1].rotation.z = 1.35 + Math.sin(pose.t * 9) * 0.1; legs[0].rotation.z = -0.35; legs[1].rotation.z = 0.35; y = -0.3 + Math.sin(pose.t * 9) * 0.04; }
     else if (state === 'grab') { lean = 0.1; arms[1].rotation.x = -2.9; arms[1].rotation.z = -0.2; arms[0].rotation.x = -2.2; }
     if (pose.cheer) { arms[0].rotation.x = -3; arms[1].rotation.x = -3; lean = -0.1; }
     rig.rotation.x = -lean; rig.position.y = y + Math.abs(s) * 0.12 * run;
     head.rotation.y = headYaw; head.rotation.x = state === 'windup' ? 0.1 : 0;
-    const m = state === 'windup' ? '!' : state === 'search' ? '?' : null;
-    const sc = m ? 1.4 + Math.sin(pose.t * 14) * 0.15 : 0.01;
-    mark.scale.set(sc, sc, 1); mark.material.color.setHex(m === '?' ? 0x9fe0ff : 0xff4a2a);
+    const bob = 1.5 + Math.sin(pose.t * 14) * 0.15, bobQ = 1.8 + Math.sin(pose.t * 6) * 0.2;
+    const e = state === 'windup' || state === 'corner' ? bob : 0.01, q = state === 'search' || state === 'wander' ? bobQ : 0.01;
+    markE.scale.set(e, e, 1); markQ.scale.set(q, q, 1); markQ.material.rotation = Math.sin(pose.t * 5) * 0.12;
+    beam.visible = state === 'search' || state === 'wander'; beam.rotation.y = Math.sin(pose.t * 2) * 0.25; lampGlow.material.opacity = beam.visible ? 1 : 0.55;
     mouth.scale.set(1.4, state === 'windup' || state === 'lunge' ? 1.6 : 0.8, 0.5);
     root.rotation.y = pose.yaw || 0;
   }

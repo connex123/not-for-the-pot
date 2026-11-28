@@ -35,6 +35,9 @@ export const sfx = {
   pickup() { tone('square', 660, 990, 0.1, 0.1); tone('square', 990, 1320, 0.12, 0.1, 0.07); },
   close() { tone('sine', 900, 1500, 0.18, 0.15); },
   spotted() { tone('square', 520, 520, 0.12, 0.18); tone('square', 780, 780, 0.2, 0.18, 0.12); },
+  search() { tone('sine', 330, 290, 0.3, 0.12, 0, 6); tone('sine', 262, 294, 0.4, 0.12, 0.35, 6); },
+  lost() { [392, 523, 659].forEach((f, i) => tone('triangle', f, f * 1.02, 0.16, 0.16, i * 0.09)); },
+  cornered() { tone('sawtooth', 220, 110, 0.5, 0.18, 0, 14); noise('bandpass', 700, 300, 0.4, 0.25); },
   lunge() { noise('lowpass', 1800, 200, 0.4, 0.4); tone('sawtooth', 160, 90, 0.35, 0.14); },
   horn() { tone('square', 392, 392, 0.55, 0.13); tone('square', 494, 494, 0.55, 0.13); },
   beep() { tone('square', 880, 880, 0.12, 0.1); tone('square', 880, 880, 0.12, 0.1, 0.18); },
@@ -45,6 +48,9 @@ export const sfx = {
   stumble() { tone('sawtooth', 220, 70, 0.5, 0.2); },
   win() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone('triangle', f, f, 0.35, 0.22, i * 0.12)); },
   lose() { [330, 277, 233, 175].forEach((f, i) => tone('sawtooth', f, f * 0.9, 0.4, 0.17, i * 0.28)); },
+  powerup() { [523, 659, 880, 1175].forEach((f, i) => tone('square', f, f * 1.01, 0.12, 0.1, i * 0.06)); },
+  net() { noise('bandpass', 600, 2600, 0.35, 0.35, 0, 2); tone('triangle', 400, 180, 0.3, 0.14); },
+  boss() { tone('sawtooth', 110, 55, 0.7, 0.2, 0, 8); noise('lowpass', 400, 100, 0.6, 0.3); },
   click() { tone('square', 600, 900, 0.06, 0.1); },
 };
 // 0 silent, 1 farmyard, 2 market, 3 kitchen

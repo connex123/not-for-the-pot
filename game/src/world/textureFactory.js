@@ -173,6 +173,23 @@ export const glowTex = () => memo('glow', () => {
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
   return tex(c, 1, 1, false);
 });
+// Comic speech bubble with a big "?" (searching) or "!" (spotted): cream bubble, ink outline, coloured glyph.
+export const bubbleTex = (ch, col) => memo('bub' + ch, () => {
+  const [c, g] = cv(128, 128);
+  g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = '#1b0f08'; g.fillStyle = '#fff6dc';
+  g.beginPath(); g.ellipse(64, 54, 50, 44, 0, 0, Math.PI * 2); g.moveTo(40, 88); g.lineTo(34, 122); g.lineTo(70, 94); g.closePath(); g.stroke(); g.fill();
+  g.font = '900 88px "Arial Black","Liberation Sans",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineWidth = 8; g.strokeStyle = '#1b0f08'; g.strokeText(ch, 64, 56); g.fillStyle = col; g.fillText(ch, 64, 56);
+  return tex(c, 1, 1, false);
+});
+// Torch beam: bright at the lamp end, fading to nothing, soft edges (mapped along a cone's length).
+export const beamTex = () => memo('beam', () => {
+  const [c, g] = cv(64, 128);
+  const gr = g.createLinearGradient(0, 0, 0, 128);
+  gr.addColorStop(0, 'rgba(255,240,170,1)'); gr.addColorStop(0.6, 'rgba(255,220,120,.55)'); gr.addColorStop(1, 'rgba(255,200,90,.12)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 128);
+  return tex(c, 1, 1, false);
+});
 export const glintTex = () => memo('glint', () => {
   const [c, g] = cv(128, 128);
   g.fillStyle = '#fff'; g.beginPath(); g.moveTo(64, 0); g.lineTo(74, 54); g.lineTo(128, 64); g.lineTo(74, 74); g.lineTo(64, 128); g.lineTo(54, 74); g.lineTo(0, 64); g.lineTo(54, 54); g.fill();

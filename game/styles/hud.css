@@ -4,25 +4,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #e8d3a0; fon
 canvas#view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
 [hidden] { display: none !important; }
 #hud { position: fixed; inset: 0; pointer-events: none; color: var(--cream); }
-.pill { position: absolute; top: 18px; background: rgba(42,18,6,.82); border: 4px solid var(--cream); border-radius: 18px; padding: 6px 22px 8px; text-shadow: 0 3px 0 #000; box-shadow: 0 6px 0 rgba(0,0,0,.35); }
-.pill .lbl { display: block; font-size: 22px; letter-spacing: 3px; color: #f0b070; }
-.pill .num { font-size: 64px; line-height: 0.95; color: var(--gold); letter-spacing: 2px; }
-.pill small { font-size: 26px; color: var(--cream); }
-.score { left: 22px; } .dist { left: 300px; } .lives { right: 22px; }
-.hearts { color: #ff3b4a !important; }
-#hStage { position: absolute; top: 138px; left: 22px; font-size: 30px; letter-spacing: 2px; background: var(--crimson); border: 4px solid var(--cream); padding: 2px 16px; border-radius: 12px; text-shadow: 0 3px 0 #000; }
-#hProg { position: absolute; left: 50%; bottom: 26px; width: 520px; height: 22px; margin-left: -260px; background: rgba(42,18,6,.85); border: 4px solid var(--cream); border-radius: 14px; }
-#hProg i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg,#10894a,#ffd23a); border-radius: 8px; }
-#hProg .mk { position: absolute; top: -4px; bottom: -4px; width: 4px; background: var(--cream); }
-#hProg .m1 { left: 23.6%; } #hProg .m2 { left: 72.7%; }
-#hProg em { position: absolute; top: -17px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: #b4471f; border: 4px solid var(--cream); }
-#hProg span { position: absolute; top: 26px; font-size: 18px; color: var(--ink); background: var(--cream); padding: 0 8px; border-radius: 8px; }
-#hProg .t1 { left: 4%; } #hProg .t2 { left: 40%; } #hProg .t3 { right: 4%; }
-.meters { position: absolute; left: 22px; bottom: 26px; width: 360px; }
-.meter { display: flex; align-items: center; gap: 10px; background: rgba(42,18,6,.82); border: 3px solid var(--cream); border-radius: 12px; padding: 4px 10px; margin-top: 8px; font-size: 22px; }
-.meter span { width: 140px; letter-spacing: 1px; } .meter b { width: 56px; text-align: right; color: var(--gold); }
-.meter .bar { flex: 1; height: 16px; background: #000; border-radius: 8px; overflow: hidden; } .meter .bar i { display: block; height: 100%; }
-.gap .bar i { background: #ff3b2a; } .sta .bar i { background: #3ad0ff; }
 #toast { position: absolute; top: 20%; left: 50%; transform: translateX(-50%); font-size: 54px; letter-spacing: 3px; text-shadow: 0 4px 0 #000, 0 0 14px #000; opacity: 0; white-space: nowrap; }
 #toast.show { opacity: 1; animation: pop .25s ease-out; } #toast.big { font-size: 96px; }
 @keyframes pop { from { transform: translateX(-50%) scale(1.6); } to { transform: translateX(-50%) scale(1); } }

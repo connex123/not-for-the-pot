@@ -1,0 +1,27 @@
+/* Title screen: logo, Lagos stage map, power-up legend, buttons; plus the CAUGHT / ESCAPED end card. */
+#title .logo { left: 28px; top: 6px; } #title .logo div { font-size: 118px; -webkit-text-stroke: 8px var(--ink); text-shadow: 0 8px 0 var(--ink); } #title .logo .l2 { margin-left: 26px; }
+#title .ribbon { left: 30px; top: 232px; font-size: 22px; padding: 5px 16px; }
+#title .bestline { left: 30px; top: 282px; bottom: auto; font-size: 22px; padding: 3px 12px; }
+#title .tagline { left: 30px; bottom: 12px; font-size: 22px; background: rgba(255,242,208,.8); padding: 2px 10px; border-radius: 8px; }
+.mapPanel { position: absolute; left: 640px; top: 12px; width: 624px; height: 478px; }
+.mapPanel h3 { margin: 0 0 4px 8px; font-size: 30px; letter-spacing: 4px; color: var(--ink); text-shadow: 0 2px 0 rgba(255,255,255,.7); }
+#mapHost { width: 100%; height: 424px; }
+.lagosmap { pointer-events: auto; font-family: var(--font); } .lagosmap .nm { font-size: 20px; letter-spacing: 2px; fill: #2a1206; paint-order: stroke; stroke: #f1dfae; stroke-width: 5px; }
+.lagosmap .bs { font-size: 15px; letter-spacing: 1px; fill: #2a1206; paint-order: stroke; stroke: #f1dfae; stroke-width: 4px; } .lagosmap .num { font-size: 19px; fill: #2a1206; } .lagosmap .lag { font-size: 17px; letter-spacing: 2px; fill: #2a1206; opacity: .75; }
+.lagosmap .node.open { cursor: pointer; } .lagosmap .node.open:hover circle:first-child { filter: brightness(1.15); }
+.lagosmap .selring { fill: none; stroke: #ff3a2a; stroke-width: 6; stroke-dasharray: 9 6; }
+#legend { position: absolute; left: 640px; top: 496px; width: 624px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+#legend .chip { display: flex; align-items: center; gap: 8px; background: rgba(42,18,6,.88); border: 3px solid var(--c); border-radius: 12px; padding: 2px 8px; color: var(--cream); text-shadow: 0 2px 0 #000; }
+#legend .chip b { display: block; font-weight: normal; font-size: 19px; letter-spacing: 1px; } #legend .chip small { font-family: "Liberation Sans","DejaVu Sans",sans-serif; font-weight: 700; font-size: 13px; color: #f0b070; }
+#title .menu { left: 640px; top: 626px; flex-direction: row; align-items: center; gap: 14px; }
+#title .menu .btn.big { font-size: 46px; padding: 6px 24px; } #title .menu .btn:not(.big) { font-size: 28px; }
+.hint { position: absolute; left: 640px; top: 732px; width: 624px; font-size: 20px; letter-spacing: 1px; color: var(--cream); background: rgba(42,18,6,.88); border: 3px solid var(--cream); border-radius: 12px; padding: 4px 10px; text-align: center; }
+/* end card */
+.endcard { right: 14px; left: 640px; top: 12px; width: auto; padding: 12px 26px 18px; }
+.endlogo { font-size: 44px; letter-spacing: 3px; color: var(--gold); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; line-height: 1; } .endlogo span { color: #ff4a3a; }
+.endcard h1 { font-size: 128px; } .endcard .sub { font-size: 21px; margin: 2px 0 8px; }
+.endcard .rows div { font-size: 34px; padding: 1px 0; } .endcard .rows b { font-size: 40px; } .endcard .rows span { font-size: 24px; }
+.medalrow { display: flex; gap: 8px; margin-top: 10px; } .medalrow .mt { flex: 1; background: rgba(255,242,208,.12); border: 3px solid rgba(255,242,208,.5); border-radius: 12px; text-align: center; padding: 4px 0 2px; font-size: 15px; letter-spacing: 1px; color: var(--cream); }
+.medalrow .mt.got { border-color: var(--gold); background: rgba(255,210,58,.16); } .medalrow .mt div { height: 20px; }
+.endcard .btn { margin-top: 12px; } .endcard .btn.big { font-size: 46px; } .endcard .btn:not(.big) { font-size: 30px; }
+.stamp { right: 14px; bottom: auto; top: 54px; font-size: 38px; }

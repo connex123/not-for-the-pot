@@ -82,3 +82,15 @@ export function hideSpot(x, d) {
   shadows(g);
   return rec('hide', x, d, g, [], { zone: true });
 }
+
+// Stage 1 hiding spot: a giant woven basket with a straw lid; crouch inside the ring to hide, like the ankara canopy later on.
+export function hideBasket(x, d) {
+  const g = new THREE.Group();
+  const weave = new THREE.MeshLambertMaterial({ map: crateWood(), color: 0xe8c070 });
+  for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 0.9, 1.5, 14, 1, true), weave); b.material.side = THREE.DoubleSide; b.position.set(s * 1.6, 0.75, 0); g.add(b); g.add(at(cyl(1.2, 1.2, 0.12, 0xb88a3a, 0.02, 14), s * 1.6, 1.5, 0)); g.add(at(sph(0.3, 0xe0b84a, 0.03, 1, 0.6, 1), s * 1.6, 1.7, 0)); }
+  g.add(at(box(4.4, 0.2, 1.8, 0x7a4a24, 0.03), 0, 2.6, 0.2)); // plank roof so the hide zone reads at a glance
+  for (const s of [-1, 1]) g.add(at(cyl(0.07, 0.07, 2.6, 0x5a3a1a, 0, 6), s * 2.3, 1.3, 0.8));
+  const ring = new THREE.Mesh(new THREE.RingGeometry(2.0, 2.3, 28), glowMat(0xffe066, 0.8)); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.05; g.add(ring);
+  shadows(g);
+  return rec('hide', x, d, g, [], { zone: true, style: 'basket' });
+}

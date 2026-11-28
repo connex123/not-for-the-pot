@@ -4,15 +4,15 @@
     "query": "?shot=1-chase&seed=1"
   },
   {
-    "name": "2-title.jpg",
-    "query": "?shot=2-title&seed=1"
+    "name": "2-title-map.jpg",
+    "query": "?shot=2-title-map&seed=1"
   },
   {
-    "name": "3-kitchen.jpg",
-    "query": "?shot=3-kitchen&seed=1"
+    "name": "3-kitchen-boss.jpg",
+    "query": "?shot=3-kitchen-boss&seed=1"
   },
   {
-    "name": "4-escaped.jpg",
-    "query": "?shot=4-escaped&seed=1"
+    "name": "4-caught.jpg",
+    "query": "?shot=4-caught&seed=1"
   }
 ]

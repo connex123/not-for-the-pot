@@ -2,7 +2,7 @@
 const MAP = {
   left: ['ArrowLeft', 'KeyA'], right: ['ArrowRight', 'KeyD'], fwd: ['ArrowUp', 'KeyW'], back: ['ArrowDown', 'KeyS'],
   jump: ['Space'], dart: ['ShiftLeft', 'ShiftRight'], hide: ['KeyC', 'ControlLeft', 'KeyE'],
-  pause: ['KeyP', 'Escape'], confirm: ['Enter'], restart: ['KeyR'], title: ['KeyT'], controls: ['KeyH', 'F1'],
+  pause: ['KeyP', 'Escape'], confirm: ['Enter'], restart: ['KeyR'], title: ['KeyT'], item1: ['Digit1', 'KeyQ'], item2: ['Digit2', 'KeyF'], item3: ['Digit3', 'KeyG'], controls: ['KeyH', 'F1'],
 };
 const held = new Set();
 const pressed = new Set();

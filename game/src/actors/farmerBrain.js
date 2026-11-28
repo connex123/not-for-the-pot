@@ -1,12 +1,18 @@
-// Baba Tunde's mind: chase, wind up a lunge (telegraphed), dive, stumble when dodged, search a hiding turkey, give up.
+// Baba Tunde's mind (8 states): chase, corner (herd the turkey into the lane edge), windup (telegraphed), lunge (dive),
+// stumble when dodged, search a hiding turkey, wander when he loses it, grab when it is over.
 export function createBrain() {
   return {
-    d: -10, x: 0, state: 'chase', t: 0, cooldown: 2, lungeX: 0, hideT: 0, speed: 0,
+    d: -10, x: 0, state: 'chase', t: 0, cooldown: 2, lungeX: 0, hideT: 0, speed: 0, decoyT: 0,
     reset(turkeyD) { this.d = turkeyD - 9; this.x = 0; this.state = 'chase'; this.t = 0; this.cooldown = 2.5; this.speed = 0; this.hideT = 0; },
     // tk: {x,d,y,vx,hiding}; ctx: {base, factor, boldness}; returns list of events
     update(dt, tk, ctx) {
       const ev = [], gap = tk.d - this.d;
       this.t += dt; this.cooldown -= dt;
+      if (this.decoyT > 0) { // lured by a puff-puff decoy: stops to munch with a "?" bubble, then loses ground
+        this.decoyT -= dt; this.state = 'wander'; this.speed = 0; this.t = 0;
+        if (this.decoyT <= 0) { this.state = 'chase'; this.cooldown = 2.2; this.d = Math.max(this.d, tk.d - 40); ev.push('lost'); }
+        return ev;
+      }
       const follow = (rate, tx) => { this.x += Math.max(-rate * dt, Math.min(rate * dt, tx - this.x)); };
       switch (this.state) {
         case 'chase': {
@@ -15,9 +21,16 @@ export function createBrain() {
           this.d += this.speed * dt;
           follow(6 + ctx.boldness * 2, tk.x + tk.vx * 0.3 * ctx.boldness);
           if (tk.hiding && gap > 3 && gap < 26) { this.state = 'search'; this.t = 0; this.hideT = 0; ev.push('search'); }
+          else if (gap < 6.5 && this.cooldown <= 0 && !tk.hiding && Math.abs(tk.x) > 4.3) { this.state = 'corner'; this.t = 0; ev.push('cornered'); } // pinned against the lane edge
           else if (gap < 4.4 && this.cooldown <= 0 && !tk.hiding) { this.state = 'windup'; this.t = 0; this.lungeX = tk.x; ev.push('spotted'); }
           break;
         }
+        case 'corner': // arms wide, herding the turkey into the wall; slips out if it breaks for the middle
+          this.speed = ctx.base * 0.75; this.d += this.speed * dt; follow(7, tk.x * 0.8);
+          if (tk.hiding) { this.state = 'search'; this.t = 0; this.hideT = 0; ev.push('search'); }
+          else if (Math.abs(tk.x) < 3.0 && this.t > 0.3) { this.state = 'chase'; this.cooldown = 1.0; }
+          else if (this.t > 0.85 || gap < 3.4) { this.state = 'windup'; this.t = 0; this.lungeX = this.x; }
+          break;
         case 'windup':
           this.speed = ctx.base * 0.5; this.d += this.speed * dt; follow(8, tk.x * 0.7 + this.lungeX * 0.3); this.lungeX = this.x;
           if (this.t > 0.55 - ctx.boldness * 0.06) { this.state = 'lunge'; this.t = 0; this.lungeX = this.x; ev.push('lunge'); }

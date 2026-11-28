@@ -7,6 +7,8 @@ import { initTextures } from './world/textureFactory.js';
 import { createSkyAndHaze } from './world/skyAndHaze.js';
 import { buildFarmyard } from './world/farmyard.js';
 import { buildMarket } from './world/market.js';
+import { buildOshodiDanfoPark } from './world/oshodiDanfoPark.js';
+import { buildBalogunLane } from './world/balogunLane.js';
 import { buildKitchen } from './world/kitchen.js';
 import { createTurkey } from './actors/turkey.js';
 import { createFarmer } from './actors/farmer.js';
@@ -32,26 +34,27 @@ function boot() {
   const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.3, 700);
   const sky = createSkyAndHaze(scene, renderer);
   buildFarmyard(scene);
-  const market = buildMarket(scene, P.seed || 1), kitchen = buildKitchen(scene);
+  const market = buildMarket(scene, P.seed || 1), oshodi = buildOshodiDanfoPark(scene, P.seed || 1), balogun = buildBalogunLane(scene, P.seed || 1), kitchen = buildKitchen(scene);
   const turkey = createTurkey(), farmer = createFarmer(), brain = createBrain();
   scene.add(turkey.group, farmer.group);
   const hud = createHud(), chase = createChaseCamera(camera);
-  const worldOvens = [...market.ovens, ...kitchen.ovens];
+  const worldOvens = [...market.ovens, ...oshodi.ovens, ...balogun.ovens, ...kitchen.ovens];
   let titleScreen, endScreen;
-  const hooks = { shake: (a) => chase.shake(a), showEnd: (m) => { hud.show(true); endScreen.show(true, state, m === 'escaped'); } };
+  const hooks = { shake: (a) => chase.shake(a), showEnd: (m) => { hud.show(false); endScreen.show(true, state, m === 'escaped'); } };
   const run = createRun({ scene, turkey, farmer, brain, hud, worldOvens, hooks });
 
   function toTitle() {
     state.mode = 'title'; run.reset(1); run.clear(); run.reset(Math.floor(Math.random() * 1e6));
+    state.selectedStage = Math.min(state.selectedStage, state.unlocked - 1);
     run.tk.d = 300; run.tk.speed = 0; brain.d = 285; brain.x = -4; brain.state = 'search'; run.override = { speed: 0, victory: true, t: 0.65 };
     hud.show(false); endScreen.show(false); titleScreen.showControls(false); titleScreen.showPause(false); titleScreen.showTitle(true); setAmbience(1, true);
     snap = true;
   }
-  function startRun() {
-    initAudio(); sfx.click();
-    run.reset(Math.floor(Math.random() * 1e6)); state.mode = 'play'; run.override = null;
-    titleScreen.showTitle(false); titleScreen.showControls(false); titleScreen.showPause(false); endScreen.show(false); hud.show(true); hud.stage(0);
-    setAmbience(0); snap = true; sfx.gobble();
+  function startRun(stage = state.selectedStage) {
+    initAudio(); sfx.click(); state.selectedStage = stage;
+    run.reset(Math.floor(Math.random() * 1e6), stage); state.mode = 'play'; run.override = null;
+    titleScreen.showTitle(false); titleScreen.showControls(false); titleScreen.showPause(false); endScreen.show(false); hud.show(true); hud.stage(stage);
+    setAmbience(stage === 4 ? 2 : stage ? 1 : 0); snap = true; sfx.gobble();
   }
   const onMenu = (what) => {
     initAudio();
@@ -60,8 +63,8 @@ function boot() {
     else if (what === 'title') toTitle();
     else if (what === 'resume') { state.mode = 'play'; titleScreen.showPause(false); }
   };
-  titleScreen = createTitleScreen({ onStart: onMenu, getBest: () => state });
-  endScreen = createEndScreen({ onRestart: startRun, onTitle: toTitle });
+  titleScreen = createTitleScreen({ onStart: onMenu, getBest: () => state, onPick: (i) => startRun(i) });
+  endScreen = createEndScreen({ onRestart: () => startRun(state.startStage), onTitle: toTitle });
   let snap = true;
 
   const env = { run, camera, hud, titleScreen, endScreen, chase, sky, scene };
@@ -81,11 +84,12 @@ function boot() {
       const m = state.mode;
       if (m === 'title' && (wasPressed('confirm'))) onMenu('start');
       else if (m === 'title' && wasPressed('controls')) onMenu('controls');
+      else if (m === 'title' && (wasPressed('left') || wasPressed('right'))) titleScreen.select(wasPressed('right') ? 1 : -1);
       else if (m === 'controls' && (wasPressed('confirm') || wasPressed('pause') || wasPressed('controls'))) onMenu('title');
       else if (m === 'play' && wasPressed('pause')) { state.mode = 'paused'; titleScreen.showPause(true); }
       else if (m === 'paused' && wasPressed('pause')) onMenu('resume');
       else if (m === 'paused' && wasPressed('title')) onMenu('title');
-      else if ((m === 'caught' || m === 'escaped') && run.endShown && (wasPressed('restart') || wasPressed('confirm'))) startRun();
+      else if ((m === 'caught' || m === 'escaped') && run.endShown && (wasPressed('restart') || wasPressed('confirm'))) startRun(state.startStage);
       else if ((m === 'caught' || m === 'escaped') && run.endShown && wasPressed('title')) onMenu('title');
       if (state.mode === 'play' || state.mode === 'caught' || state.mode === 'escaped') run.update(dt);
       else if (state.mode === 'title' || state.mode === 'controls') { run.t += dt; run.syncVisuals(dt); for (const h of run.hazardsAll()) h.update(dt, { tk: { d: 1e5, x: 0 }, t: run.t }); }

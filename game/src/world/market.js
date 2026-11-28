@@ -56,21 +56,26 @@ function bayLife(crowd, rc, s, d0, i) {
   for (let k = 0; k < 2; k++) okadaParts(P, matAt(s * (6.1 + rc() * 0.3), 0, -d0 + (k ? 3.2 : -2.6) + (rc() - 0.5), rc() < 0.5 ? 0.15 : Math.PI - 0.15, 1.1), { body: [0xc8102e, 0x1b2a8f, 0x10894a, 0x222222][(i + k) % 4], shirt: ANK[(i + k * 3) % ANK.length][0], helmet: [0xf5a31a, 0xffffff, 0xc8102e][(i + k) % 3], skin: SKIN[(i + k) % 5] });
 }
 
-export function buildMarket(scene, seed = 1) {
+// A street section of stalls, bays, shopfronts and bunting between two distances. Defaults give the Mile 12 market (stage 2);
+// the Oshodi and Balogun stages reuse it with more danfo bays, no ground slab and no gantry.
+export function buildMarket(scene, seed = 1, o = {}) {
+  const { from = 272, to = 480, bayMod = 9, gantry = true, ground: withGround = true, ovenEvery = 9 } = o;
   const g = new THREE.Group(), r = mulberry32(9), ovens = []; scene.add(g);
   const rc = mulberry32(seed * 7919 + 4242), crowd = createCrowd(g);
+  if (withGround) {
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 560), new THREE.MeshLambertMaterial({ map: tiled(concrete(), 12, 70) }));
   ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0.01, -(530)); ground.receiveShadow = true; g.add(ground);
+  }
   let i = 0;
   let bayN = 0;
-  for (let d = 272; d < 800; d += 6.2) for (const s of [-1, 1]) {
+  for (let d = from; d < to; d += 6.2) for (const s of [-1, 1]) {
     const si = i++, sd = d + r() * 0.8;
-    if (Math.floor(d / 6.2 + (s > 0 ? 3 : 0)) % 9 === 4) { bayLife(crowd, rc, s, d, bayN++); streetLife(crowd, rc, s, d, si); continue; } // parking bay: danfo + okadas instead of a stall
+    if (Math.floor(d / 6.2 + (s > 0 ? 3 : 0)) % bayMod === (bayMod === 9 ? 4 : 1)) { bayLife(crowd, rc, s, d, bayN++); streetLife(crowd, rc, s, d, si); continue; } // parking bay: danfo + okadas instead of a stall
     const st = stall(r, si); st.position.set(s * 8.3, 0, -sd); st.rotation.y = -s * Math.PI / 2; g.add(st);
     stallLife(crowd, rc, s, sd, si); streetLife(crowd, rc, s, d, si);
-    if (si % 9 === 0) { const o = createOven(s, s * 11.1, d + 1, { decor: true }); o.group.position.set(o.x, 0, -d - 1); g.add(o.group); ovens.push(o); }
+    if (ovenEvery && si % ovenEvery === 0) { const o = createOven(s, s * 11.1, d + 1, { decor: true }); o.group.position.set(o.x, 0, -d - 1); g.add(o.group); ovens.push(o); }
   }
-  for (let d = 268, k = 0; d < 800; d += 11, k++) for (const s of [-1, 1]) {
+  for (let d = from - 4, k = 0; d < to; d += 11, k++) for (const s of [-1, 1]) {
     const h = 9 + r() * 9, w = 10.5;
     const b = box(w, h, 10, 0xe8d4a8, 0.05); b.position.set(s * 17, h / 2, -d); g.add(b);
     const f = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 0.75), new THREE.MeshLambertMaterial({ map: shopfront(k + (s > 0 ? 3 : 0)) })); f.position.set(s * 11.7, w * 0.375, -d); f.rotation.y = -s * Math.PI / 2; g.add(f);
@@ -78,7 +83,7 @@ export function buildMarket(scene, seed = 1) {
     const bl = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.5), new THREE.MeshLambertMaterial({ map: bladeSign(k + (s > 0 ? 3 : 0)), side: THREE.DoubleSide })); bl.position.set(s * 10.6, 4.4 + (k % 3) * 0.6, -d + 3.2); g.add(bl); // hanging blade sign
   }
   // bunting across the street
-  for (let d = 290; d < 800; d += 28) {
+  for (let d = from + 18; d < to; d += 28) {
     const geo = new THREE.BufferGeometry(), pos = [], col = [], C = [[0.78, 0.06, 0.18], [0.96, 0.7, 0.1], [0.06, 0.54, 0.29], [0.1, 0.16, 0.56], [1, 0.95, 0.8]];
     const n = 16, w = 22;
     for (let k = 0; k < n; k++) { const x0 = -w / 2 + (k / n) * w, x1 = x0 + w / n * 0.9, sag = (x) => 6.8 - 0.8 * (1 - (x / (w / 2)) ** 2); pos.push(x0, sag(x0), 0, x1, sag(x1), 0, (x0 + x1) / 2, sag(x0) - 1.2, 0); const c = C[k % 5]; for (let q = 0; q < 3; q++) col.push(...c); }
@@ -87,10 +92,12 @@ export function buildMarket(scene, seed = 1) {
   }
   // overhead gantry sign at the market gate
   const gz = -264;
+  if (gantry) {
   for (const s of [-1, 1]) g.add(at(box(0.8, 8.5, 0.8, 0xb4471f, 0.05), s * 7.6, 4.25, gz));
   g.add(at(box(16.4, 1.0, 0.9, 0xb4471f, 0.05), 0, 8.6, gz));
   const banner = new THREE.Mesh(new THREE.PlaneGeometry(14, 3.4), new THREE.MeshBasicMaterial({ map: signTexture(['MILE 12 MARKET', 'YAM · PEPPER · TURKEY'], '#1b2a8f', '#f4b41a', 640, 220, 84), side: THREE.DoubleSide })); banner.position.set(0, 10.6, gz); g.add(banner);
-  for (let d = 300; d < 800; d += 90) for (const s of [-1, 1]) g.add(palm(s * 25, d, 11));
+  }
+  for (let d = from + 28; d < to; d += 90) for (const s of [-1, 1]) g.add(palm(s * 25, d, 11));
   crowd.finish();
   return { group: g, ovens };
 }

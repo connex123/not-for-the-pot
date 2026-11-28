@@ -5,23 +5,13 @@
 <title>Not for the Pot</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="styles/hud.css">
+<link rel="stylesheet" href="styles/hudPanels.css">
+<link rel="stylesheet" href="styles/stageMap.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="view"></canvas>
-<div id="hud" hidden>
-  <div class="pill score"><span class="lbl">SCORE</span><span id="hScore" class="num">00000</span></div>
-  <div class="pill dist"><span class="lbl">DISTANCE</span><span class="num"><span id="hDist">0</span><small> / 1100 m</small></span></div>
-  <div class="pill lives"><span class="lbl">LIVES</span><span id="hLives" class="num hearts">♥♥♥</span></div>
-  <div id="hStage">STAGE 1</div>
-  <div id="hProg"><i id="hProgFill"></i><b class="mk m1"></b><b class="mk m2"></b><em id="hProgTurkey"></em><span class="t1">PEN</span><span class="t2">MARKET</span><span class="t3">KITCHEN</span></div>
-  <div class="meters">
-    <div class="meter gap"><span>BABA TUNDE</span><div class="bar"><i id="hGapFill"></i></div><b id="hGapNum">10 m</b></div>
-    <div class="meter sta"><span>DART</span><div class="bar"><i id="hStaFill"></i></div></div>
-  </div>
-  <div id="toast"></div>
-  <div id="vignette"></div>
-</div>
+<div id="hud" hidden></div>
 <div id="flash"></div>
 <div id="screens"></div>
 <script type="module" src="src/main.js"></script>
