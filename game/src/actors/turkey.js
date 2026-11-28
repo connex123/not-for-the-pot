@@ -66,7 +66,7 @@ export function createTurkey() {
     neck.rotation.x = pose.victory ? 0.35 : Math.sin(st.phase) * 0.12 * run - 0.1;
     head.rotation.y = pose.caught ? Math.sin(pose.t * 20) * 0.5 : 0;
     fanPivot.rotation.x = pose.victory ? 0.05 : 0.22 + Math.sin(st.phase) * 0.05 * run;
-    fanPivot.scale.setScalar(pose.victory ? 1.12 : pose.sacked ? 0.4 : 1); // folded small when stuffed in the sack
+    fanPivot.scale.setScalar(pose.victory ? 1.12 : pose.sacked ? 0.05 : 1); // folded small when stuffed in the sack
     const c = pose.crouch ? 0.6 : 1;
     rig.scale.set(1, c, 1);
     if (pose.victory) root.rotation.y = Math.sin(pose.t * 2.5) * 0.3 + (pose.yaw || 0); else root.rotation.y = pose.yaw || 0;

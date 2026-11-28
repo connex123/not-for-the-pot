@@ -84,7 +84,7 @@ export function createFarmer() {
     else if (state === 'search' || state === 'wander') { lean = 0.05; arms[0].rotation.x = -1.3; arms[0].rotation.z = 0.4; arms[1].rotation.x = -0.2; headYaw = Math.sin(pose.t * 3) * 1.0; }
     else if (state === 'corner') { lean = 0.4; arms[0].rotation.x = -0.9; arms[1].rotation.x = -0.9; arms[0].rotation.z = -1.35 - Math.sin(pose.t * 9) * 0.1; arms[1].rotation.z = 1.35 + Math.sin(pose.t * 9) * 0.1; legs[0].rotation.z = -0.35; legs[1].rotation.z = 0.35; y = -0.3 + Math.sin(pose.t * 9) * 0.04; }
     else if (state === 'grab') { lean = 0.1; arms[1].rotation.x = -2.9; arms[1].rotation.z = -0.2; arms[0].rotation.x = -2.2; }
-    if (pose.knife) { lean = 0.12; y = 0; arms[1].rotation.x = -2.5; arms[1].rotation.z = -0.25; arms[0].rotation.x = -1.35; arms[0].rotation.z = 0.2; legs[0].rotation.x = 0.35; legs[1].rotation.x = -0.35; } // boss: knife overhead, left hand reaching at Iye
+    if (pose.knife) { lean = 0.12; y = 0; arms[1].rotation.x = -2.5 + (run > 0.1 ? Math.max(0, Math.sin(pose.t * 5)) * 0.9 : 0); arms[1].rotation.z = -0.25; arms[0].rotation.x = -1.35; arms[0].rotation.z = 0.2; if (run < 0.1) { legs[0].rotation.x = 0.35; legs[1].rotation.x = -0.35; } } // boss: knife overhead, left hand reaching at Iye
     if (pose.ladle) { lean = -0.05; arms[1].rotation.x = -2.4; arms[1].rotation.z = 0.15; arms[0].rotation.x = 0; arms[0].rotation.z = -2.0; } // caught: ladle up in one hand, the other arm out to the sack
     if (pose.cheer) { arms[0].rotation.x = -3; arms[1].rotation.x = -3; lean = -0.1; }
     cleaver.visible = !!pose.knife; ladle.visible = !!pose.ladle; sack.visible = !pose.knife && !pose.ladle; stick.visible = !pose.knife && !pose.ladle;

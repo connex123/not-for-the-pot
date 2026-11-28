@@ -14,7 +14,7 @@
 | End states | **2** — CAUGHT (comic sack-over-pot scene) and ESCAPED, both with run stats, medals, best and RESTART / STAGE MAP | `ui/endScreen.js`, `world/caughtTableau.js` |
 | Screens | **6** — title with Lagos stage map, controls, pause, in-run HUD (lives, timer, distance, score, combo, item slots, boss bar, route minimap), caught, escaped | `ui/*.js` |
 
-Screenshots (4): `1-chase.jpg` cover (Baba Tunde, Sule with net, okada, danfos, cleaver, pickup), `2-title-map.jpg`, `3-kitchen-boss.jpg` (Baba Tunde in frame as the boss, knife raised, two red warned lanes, oven jet, open ESCAPE door), `4-caught.jpg` (Iye in the burlap sack over the steaming pot, Baba Tunde grinning with a ladle).
+Screenshots (4): `1-chase.jpg` cover (Baba Tunde, Sule with net, okada, danfos, cleaver, pickup), `2-title-map.jpg`, `3-kitchen-boss.jpg` (the live boss camera: Baba Tunde running at Iye with the knife raised, two red warned lanes, oven jet, open ESCAPE door), `4-caught.jpg` (Iye's head out of a woven, tied burlap sack over the steaming pot, Baba Tunde grinning with a ladle).
 
 QA note: `?debug=sim&stage=4[&god=1][&seed=N]` runs a scripted bot through the real game loop (no rendering) and then drives CAUGHT / ESCAPED, RESTART and STAGE MAP; the result is written into `#debugOut`. Counts above are unchanged by this: the kitchen's late wall ovens (after 1010 m) now only glow, because the boss's own oven blasts and lunges own those lanes.
 

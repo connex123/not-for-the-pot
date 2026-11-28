@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { state } from '../core/gameState.js';
 import { params } from '../core/config.js';
+import { bossRig } from '../run/chaseCamera.js';
 import { mulberry32 } from '../core/rng.js';
 import { createParts, partsToGroup, matAt, person, okadaParts, danfoParts, SKIN, ANK } from '../world/crowd.js';
 
@@ -57,17 +58,18 @@ export function stageShot(name, env) {
     titleScreen.showTitle(true);
     env.cam = () => chase.cinematic([tk.x - 6.65, 1.7, -tk.d - 1.5], [tk.x + 1.7, 3.1, -tk.d + 3.8], 62);
   } else if (name === '3-kitchen-boss') {
-    // Iye dodges toward the middle lane; Baba Tunde (the boss) stands ahead in front of the back door, facing her with a raised carving knife
+    // The real live boss framing: Iye dodges toward the middle lane, Baba Tunde runs at her from behind (gap 8) with the knife raised;
+    // the camera is the live bossRig, so this is what a player sees.
     const D = 1064;
-    place(D, 0.6, 12, 15); run.override = { speed: 15, yaw: 0.12 };
-    brain.d = D + 17; brain.x = -1.5; brain.state = 'chase'; brain.speed = 0;
-    run.farmerScale = 1.85; run.farmerOverride = { yaw: Math.PI, knife: true };
+    place(D, 0.6, 8, 15); run.override = { speed: 15, yaw: 0.12 };
+    brain.x = -1.7; brain.speed = 15;
+    run.farmerScale = 1.3; run.farmerOverride = { knife: true, noMark: true };
     const ov = run.hazardsAll().find((o) => o.kind === 'oven' && o.d > 1000 && o.side < 0); ov.setState('fire', 0.55); ov.d = D + 7; ov.group.position.z = -ov.d;
     run.addHazard({ kind: 'pot', x: 5.4, d: D + 4 });
     run.boss.preview(3, false, D + 12); // telegraphed red strips on BOTH warned lanes (left and right); the middle is safe
     hudState({ score: 9770, dist: D, lives: 2, stage: 4, gap: 12, stamina: 0.5, time: 131, chain: 10, mult: 4, comboFill: 0.33, zoboDrunk: 0, items: { dash: 0, disguise: 1, decoy: 1 }, active: { dash: 0, disguise: 0, decoy: 0 }, bossOn: true, bossBar: run.boss.remaining, bossPhase: run.boss.phase });
     hud.show(true); hud.stage(4); hud.toast('KNIFE SWIPE: LEFT + RIGHT LANES!', '#ff6a4a', false, true);
-    env.cam = () => chase.cinematic([tk.x + 0.5, 5.2, -tk.d + 9.5], [tk.x - 0.4, 3.9, -tk.d - 25], 58);
+    env.cam = () => { const r = bossRig(tk, tk.d - brain.d); chase.cinematic(r.pos, r.look, r.fov); };
   } else if (name === '4-caught') {
     state.mode = 'caught'; place(708, 0, 1, 0); tk.d = 708; brain.d = 707.5; brain.x = 0; brain.state = 'grab'; brain.speed = 0;
     run.override = { speed: 0 };

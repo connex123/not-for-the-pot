@@ -159,6 +159,23 @@ export const tailFan = () => memo('fan', () => {
   }
   return tex(c, 1, 1, false);
 });
+// Burlap: a visible over/under weave of slubby tan and khaki threads with dark gaps between them, tileable.
+export const burlap = () => memo('burlap', () => {
+  const [c, g] = cv(256, 256), r = mulberry32(77), N = 10, S = 256 / N;
+  g.fillStyle = '#6a4a22'; g.fillRect(0, 0, 256, 256); // dark gaps show between threads
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const over = (i + j) % 2 === 0, hue = 36 + r() * 8, l = 52 + r() * 16 - (r() < 0.12 ? 14 : 0); // an occasional dark slub
+    const x = i * S, y = j * S;
+    g.fillStyle = `hsl(${hue},${42 + r() * 14}%,${l}%)`;
+    if (over) g.fillRect(x + 1, y + 0.5, S - 2, S - 1); else g.fillRect(x + 0.5, y + 1, S - 1, S - 2); // horizontal thread over, vertical thread over
+    g.fillStyle = `hsla(${hue},40%,${l + 14}%,0.55)`; // thread highlight
+    if (over) g.fillRect(x + 2, y + S * 0.3, S - 4, 2); else g.fillRect(x + S * 0.3, y + 2, 2, S - 4);
+    g.fillStyle = 'rgba(60,36,12,0.35)'; // shaded edge
+    if (over) g.fillRect(x + 1, y + S - 2, S - 2, 1.5); else g.fillRect(x + S - 2, y + 1, 1.5, S - 2);
+  }
+  return tex(c, 1, 1);
+});
+
 export const flameTex = () => memo('flame', () => {
   const [c, g] = cv(128, 256);
   const gr = g.createRadialGradient(64, 170, 4, 64, 150, 100);
